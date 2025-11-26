@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Page B - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { background-color: #eef1f5; }
+        .sensor-card {
+            border-radius: 15px;
+            padding: 25px;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .suhu { background: linear-gradient(45deg, #ff7675, #d63031); }
+        .kelembapan { background: linear-gradient(45deg, #74b9ff, #0984e3); }
+        .cahaya { background: linear-gradient(45deg, #ffeaa7, #fdcb6e); }
+        .gas { background: linear-gradient(45deg, #55efc4, #00b894); }
+        span.value {
+            font-size: 2.4rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <h2 class="mb-4 text-center text-primary">Realtime Sensor Dashboard (Page B)</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="sensor-card suhu">
+                <h4>Suhu</h4>
+                <span id="suhu" class="value">--</span> °C
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="sensor-card kelembapan">
+                <h4>Kelembapan</h4>
+                <span id="kelembapan" class="value">--</span> %
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="sensor-card cahaya">
+                <h4>Cahaya</h4>
+                <span id="cahaya" class="value">--</span> Lux
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="sensor-card gas">
+                <h4>Gas</h4>
+                <span id="gas" class="value">--</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    const socket = io();
+
+    socket.on("sensorData", (data) => {
+        document.getElementById("suhu").innerText = data.suhu;
+        document.getElementById("kelembapan").innerText = data.kelembapan;
+        document.getElementById("cahaya").innerText = data.cahaya;
+        document.getElementById("gas").innerText = data.gas;
+    });
+</script>
+
+</body>
+</html>
